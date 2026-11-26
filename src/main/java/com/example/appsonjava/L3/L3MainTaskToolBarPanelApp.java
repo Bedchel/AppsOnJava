@@ -84,7 +84,7 @@ public class L3MainTaskToolBarPanelApp extends Application {
         admin.setStyle("-fx-background-color: #998e8e; -fx-border-color: #000000;");
 
         admin.setAlignment(Pos.TOP_RIGHT);
-        admin.setPrefSize(500, 100);
+        admin.setPrefWidth(100);
         admin.setMinWidth(50);
         admin.setMaxWidth(250);
 
