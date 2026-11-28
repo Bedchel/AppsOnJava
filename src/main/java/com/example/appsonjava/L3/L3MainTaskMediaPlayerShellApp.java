@@ -88,6 +88,7 @@ public class L3MainTaskMediaPlayerShellApp extends Application {
         sound.setValue(100);
 
         Label soundLabel = new Label("Sound:" + sound.getValue());
+        sound.valueProperty().addListener((observable, oldValue, newValue) -> {soundLabel.setText("Sound: " + Math.round(Float.parseFloat(newValue.toString())));});
 
         controlPanel.getChildren().addAll(musicName, back, playStop, next, sound, soundLabel);
         root.getChildren().addAll(mainPart, controlPanel);
