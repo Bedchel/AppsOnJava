@@ -23,7 +23,10 @@ public class SplitPaneCheck_part5 extends Application {
             splitPane.getItems().add(pane);
         }
 
-        splitPane.setDividerPositions(0.20, 0.50, 0.80);
+        // 20% + 30% + 30% = 80%
+        // 100% - 80% = 20%
+        // Number of params: N_of_blocks - 1
+        splitPane.setDividerPositions(0.20, 0.10, 0.80);
 
         // При зміні висоти вікна він не буде розтягуватися
         SplitPane.setResizableWithParent(splitPane.getItems().get(0), false);
