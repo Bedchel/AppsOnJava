@@ -26,15 +26,21 @@ public class L6MainTask extends Application {
         HBox.setHgrow(clear, Priority.ALWAYS);
 
         ToggleGroup tarif = new ToggleGroup();
-        createButton("Стандарт (х1.0)", tarif, 1, true);
+        RadioButton standard = createButton("Стандарт (x1.0)", tarif, 1.0, true);
+        RadioButton express = createButton("Експрес (x1.5)", tarif, 1.5, false);
+        RadioButton courier = createButton("Кур'єр до дверей (x2.0)", tarif, 2.0, false);
 
 
+        CheckBox easilyBreakable = new CheckBox("Крихкий вантаж (+50 грн)");
+        CheckBox safe = new CheckBox("Страхування (+10% до суми)");
 
         clear.setOnAction(e -> {
-            weight.setText("");
-            howFar.setText("");
-           // checkBox.setSelected(false);
-           // checkBox.setIndeterminate(false);
+            weight.clear();
+            howFar.clear();
+            tarif.selectToggle(standard);
+            weight.requestFocus();
+            easilyBreakable.setSelected(false);
+            safe.setSelected(false);
             resultLabel.setText("Форму очищено!");
         });
 
@@ -48,13 +54,27 @@ public class L6MainTask extends Application {
             }
 
             try {
+                Toggle selected = tarif.getSelectedToggle();
+
                 double weightEnd = Double.parseDouble(messageWeight);
                 double howFarEnd = Double.parseDouble(messageHowFar);
+
+                double price = weightEnd * howFarEnd * (double) selected.getUserData();
+
                 if (weightEnd < 0 | howFarEnd < 0) {
                     resultLabel.setText("Не може бути від'ємний рядок");
                     resultLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: red; -fx-font-size: 18px; -fx-font-family: 'Times New Roman'");
                     return;
                 }
+
+                if (easilyBreakable.isSelected()) {
+                    price += 50;
+                }
+                if (safe.isSelected()) {
+                    price *= 1.1;
+                }
+                resultLabel.setText(String.valueOf(price));
+
             } catch (NumberFormatException ex) {
                 resultLabel.setText("Error: Ви ввели літери замість чисел");
                 resultLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: red; -fx-font-size: 18px; -fx-font-family: 'Times New Roman'");
@@ -62,18 +82,31 @@ public class L6MainTask extends Application {
         });
 
         GridPane gridPane = new GridPane();
+        gridPane.setGridLinesVisible(true);
+
         ColumnConstraints column1 = new ColumnConstraints(100, 150, 168);
         column1.setHalignment(HPos.CENTER);
         column1.setHgrow(Priority.ALWAYS);
+
         ColumnConstraints column2 = new ColumnConstraints(100, 150, 168);
         column2.setHalignment(HPos.CENTER);
         column2.setHgrow(Priority.ALWAYS);
+
         gridPane.getColumnConstraints().addAll(column1, column2);
         HBox.setHgrow(gridPane, Priority.ALWAYS);
 
         gridPane.add(weight, 0, 0);
         gridPane.add(howFar, 1, 0);
         gridPane.add(calculate, 0, 1);
+        gridPane.add(clear, 1, 1);
+
+        gridPane.add(standard, 0, 2);
+        gridPane.add(express, 0, 3);
+        gridPane.add(courier, 0, 4);
+
+        gridPane.add(easilyBreakable, 1, 2);
+        gridPane.add(safe, 1, 3);
+
         gridPane.add(resultLabel, 0, 5, 2, 1);
 
         VBox root = new VBox();
