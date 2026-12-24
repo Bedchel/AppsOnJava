@@ -15,8 +15,10 @@ public class L6MainTask extends Application {
     public void start(Stage primaryStage) throws Exception {
         TextField weight = new TextField();
         HBox.setHgrow(weight, Priority.ALWAYS);
+        weight.setPromptText("Weight");
         TextField howFar = new TextField();
         HBox.setHgrow(howFar, Priority.ALWAYS);
+        howFar.setPromptText("How far away");
 
         Label resultLabel = new Label();
         HBox.setHgrow(resultLabel, Priority.ALWAYS);
@@ -59,7 +61,7 @@ public class L6MainTask extends Application {
                 double weightEnd = Double.parseDouble(messageWeight);
                 double howFarEnd = Double.parseDouble(messageHowFar);
 
-                double price = weightEnd * howFarEnd * (double) selected.getUserData();
+                double price = (weightEnd * 15 + howFarEnd * 0.5) * (double) selected.getUserData();
 
                 if (weightEnd < 0 | howFarEnd < 0) {
                     resultLabel.setText("Не може бути від'ємний рядок");
@@ -84,11 +86,11 @@ public class L6MainTask extends Application {
         GridPane gridPane = new GridPane();
         gridPane.setGridLinesVisible(true);
 
-        ColumnConstraints column1 = new ColumnConstraints(100, 150, 168);
+        ColumnConstraints column1 = new ColumnConstraints(100, 170, 200);
         column1.setHalignment(HPos.CENTER);
         column1.setHgrow(Priority.ALWAYS);
 
-        ColumnConstraints column2 = new ColumnConstraints(100, 150, 168);
+        ColumnConstraints column2 = new ColumnConstraints(100, 170, 200);
         column2.setHalignment(HPos.CENTER);
         column2.setHgrow(Priority.ALWAYS);
 
